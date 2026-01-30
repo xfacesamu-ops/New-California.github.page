@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú Cafetería California</title>
+    <style>
+        /* VARIABLES DE COLOR */
+        :root {
+            --verde-principal: #2d5a4c;
+            --verde-fondo: #fcfcfc;
+            --verde-detalle: #e9f5f2;
+            --texto: #333;
+        }
+
+        /* ESTILOS GENERALES */
+        body {
+            background-color: #d1dbd8;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* CONTENEDOR TIPO PÓSTER */
+        .poster {
+            background-color: var(--verde-fondo);
+            width: 100%;
+            max-width: 850px;
+            padding: 60px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden; /* Para que el círculo no se salga */
+        }
+
+        /* CÍRCULO VERDE LATERAL (Como en la foto) */
+        .poster::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: -150px;
+            width: 400px;
+            height: 100%;
+            background-color: var(--verde-detalle);
+            border-radius: 50% 0 0 50%;
+            z-index: 1;
+        }
+
+        /* MARCA DE AGUA "CALIFORNIA" */
+        .watermark {
+            position: absolute;
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-10deg);
+            font-size: 120px;
+            font-weight: bold;
+            color: rgba(0, 0, 0, 0.03);
+            z-index: 0;
+            pointer-events: none;
+            font-family: serif;
+        }
+
+        header {
+            position: relative;
+            z-index: 2;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            color: var(--verde-principal);
+            font-size: 3rem;
+            margin: 0;
+            letter-spacing: -1px;
+        }
+
+        /* CUADRÍCULA DEL MENÚ */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        section {
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            color: var(--verde-principal);
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        /* LISTAS DE PRECIOS */
+        .lista {
+            list-style: none;
+            padding: 0;
+        }
+
+        .lista li {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            font-size: 0.95rem;
+        }
+
+        .precio {
+            font-weight: bold;
+        }
+
+        /* TABLA DE TOSTADAS */
+        .tostadas-header {
+            display: flex;
+            justify-content: flex-end;
+            gap: 30px;
+            font-weight: bold;
+            font-size: 0.8rem;
+            color: var(--verde-principal);
+        }
+
+        .tostada-row {
+            display: grid;
+            grid-template-columns: 1fr 60px 60px;
+            border-bottom: 1px dotted #ccc;
+            padding: 4px 0;
+        }
+
+        .tostada-row span:nth-child(2),
+        .tostada-row span:nth-child(3) {
+            text-align: right;
+            font-weight: bold;
+        }
+
+        .suplementos {
+            margin-top: 10px;
+            font-size: 0.8rem;
+            font-style: italic;
+            color: #666;
+        }
+
+        /* DECORACIÓN DE GRANOS DE CAFÉ (Simulados) */
+        .coffee-bean {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0.6;
+            z-index: 3;
+            filter: grayscale(1);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .menu-grid { grid-template-columns: 1fr; }
+            .poster::after { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="poster">
+        <div class="watermark">California</div>
+        
+        <div class="coffee-bean" style="top: 10%; right: 15%;">☕</div>
+        <div class="coffee-bean" style="top: 50%; right: 5%;">☕</div>
+        <div class="coffee-bean" style="bottom: 10%; left: 45%;">☕</div>
+
+        <header>
+            <h1>Cafetería <br>California</h1>
+        </header>
+
+        <div class="menu-grid">
+            <div class="col">
+                <section>
+                    <h2>Café</h2>
+                    <ul class="lista">
+                        <li><span>Espresso</span> <span class="precio">1.50 €</span></li>
+                        <li><span>Café americano</span> <span class="precio">1.60 €</span></li>
+                        <li><span>Café con leche</span> <span class="precio">1.60 €</span></li>
+                        <li><span>Café doble</span> <span class="precio">1.80 €</span></li>
+                        <li><span>Capuchino</span> <span class="precio">2.50 €</span></li>
+                        <li><span>Chocolate Grande</span> <span class="precio">2.20 €</span></li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h2>Bebidas</h2>
+                    <ul class="lista">
+                        <li><span>Zumo naranja grande</span> <span class="precio">2.80 €</span></li>
+                        <li><span>Refresco</span> <span class="precio">2.50 €</span></li>
+                        <li><span>Agua pequeña</span> <span class="precio">1.00 €</span></li>
+                        <li><span>Cerveza Tercio</span> <span class="precio">2.50 €</span></li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h2>Tostadas Normales</h2>
+                    <div class="tostadas-header"><span>1/2</span> <span>Entera</span></div>
+                    <div class="tostada-row"><span>Aceite</span> <span>1.10 €</span> <span>1.90 €</span></div>
+                    <div class="tostada-row"><span>Tomate</span> <span>1.10 €</span> <span>1.90 €</span></div>
+                    <div class="tostada-row"><span>Pate / Roquefort</span> <span>1.20 €</span> <span>2.00 €</span></div>
+                </section>
+            </div>
+
+            <div class="col">
+                <section>
+                    <h2>Infusiones</h2>
+                    <ul class="lista">
+                        <li><span>Te verde jengibre</span> <span class="precio">1.90 €</span></li>
+                        <li><span>Te negro Chai</span> <span class="precio">1.90 €</span></li>
+                        <li><span>Roiboos galleta</span> <span class="precio">1.90 €</span></li>
+                        <li><span>Manzanilla / Tila</span> <span class="precio">1.60 €</span></li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h2>Bollería</h2>
+                    <ul class="lista">
+                        <li><span>Croissant Solo</span> <span class="precio">1.60 €</span></li>
+                        <li><span>Croissant Mixto</span> <span class="precio">2.20 €</span></li>
+                        <li><span>Gofre con nata</span> <span class="precio">3.80 €</span></li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h2>Especiales</h2>
+                    <div class="tostadas-header"><span>1/2</span> <span>Entera</span></div>
+                    <div class="tostada-row"><span>Jamón Serrano</span> <span>1.90 €</span> <span>3.20 €</span></div>
+                    <div class="tostada-row"><span>Tomate Atún</span> <span>1.90 €</span> <span>3.20 €</span></div>
+                    <div class="tostada-row"><span>Mantequilla Pavo</span> <span>1.90 €</span> <span>3.20 €</span></div>
+                    <div class="suplementos">
+                        Suplemento Queso: 0.40€ / 0.80€ <br>
+                        Suplemento Aguacate: 0.60€ / 1.20€
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
